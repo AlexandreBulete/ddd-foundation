@@ -1,3 +1,16 @@
+## [1.6.0] - 2026-11-23
+
+### 🚀 Features
+
+- PublicAccess, use cases open to anyone
+
+### 📚 Documentation
+
+- Update CHANGELOG.md for 1.5.0
+
+### ⚙️ Miscellaneous Tasks
+
+- Neutral examples
 ## [1.5.0] - 2026-09-29
 
 ### 📚 Documentation
