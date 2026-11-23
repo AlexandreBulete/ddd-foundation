@@ -17,7 +17,7 @@ final class ActivityDescriptionTest extends TestCase
             subjectType: 'mission',
             subjectId: '42',
             summary: 'mission.approved',
-            summaryParams: ['client' => 'lapsa'],
+            summaryParams: ['client' => 'acme'],
             details: ['release' => 'v2.3', 'files' => ['a.php', 'b.php']],
         );
 
