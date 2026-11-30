@@ -6,6 +6,7 @@ namespace AlexandreBulete\DddFoundation\Tests\Unit\Domain;
 
 use AlexandreBulete\DddFoundation\Domain\ValueObject\DatetimeVO;
 use AlexandreBulete\DddFoundation\Domain\ValueObject\EmailVO;
+use AlexandreBulete\DddFoundation\Domain\ValueObject\LocaleVO;
 use AlexandreBulete\DddFoundation\Tests\Unit\Fixture\ArticleId;
 use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\TestCase;
@@ -43,5 +44,22 @@ final class ValueObjectTest extends TestCase
 
         self::assertTrue($paris->equals($utc));
         self::assertFalse($paris->equals(DatetimeVO::fromString('2026-06-01 10:00:00.5 UTC')));
+    }
+
+    #[Test]
+    public function a_locale_is_stored_the_way_symfony_writes_it(): void
+    {
+        self::assertSame('fr', LocaleVO::fromString(' FR ')->value());
+        self::assertSame('pt_BR', LocaleVO::fromString('pt-br')->value());
+        self::assertSame('pt', LocaleVO::fromString('pt_BR')->language());
+        self::assertTrue(LocaleVO::fromString('en')->equals(LocaleVO::fromString('EN')));
+    }
+
+    #[Test]
+    public function a_locale_is_a_language_code(): void
+    {
+        $this->expectException(\InvalidArgumentException::class);
+
+        LocaleVO::fromString('english');
     }
 }
