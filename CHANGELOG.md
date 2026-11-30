@@ -1,3 +1,13 @@
+## [1.7.0] - 2026-11-30
+
+### 🚀 Features
+
+- LocaleVO, the language of a piece of content
+- The site's languages, a port and its configured adapter
+
+### 📚 Documentation
+
+- Update CHANGELOG.md for 1.6.0
 ## [1.6.0] - 2026-11-23
 
 ### 🚀 Features
