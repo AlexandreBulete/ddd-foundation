@@ -1,3 +1,12 @@
+## [1.8.0] - 2026-12-03
+
+### 🚀 Features
+
+- The refusals of a record translated into another language
+
+### 📚 Documentation
+
+- Update CHANGELOG.md for 1.7.0
 ## [1.7.0] - 2026-11-30
 
 ### 🚀 Features
