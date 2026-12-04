@@ -137,6 +137,38 @@ readonly class CreatePostHandler
 }
 ```
 
+### Content checks
+
+What a content lacks, as explicit checks rather than a score: each
+`ContentCheck` is ok, to review or missing, with why (a translation key and
+its parameters). `ContentChecks` counts them ("7/9") and puts the worst first.
+
+A module declares a `ContentCheckerInterface` per kind of content it owns;
+`FindContentChecksQuery(kind, ids)` gathers every checker of the kind, for a
+whole list at once. Shared checks: `MarkdownChecks` (length, text
+alternatives, a link to the rest of the site) and `TranslationChecks` (a
+version in each language, translated, online when the original is).
+
+```php
+final readonly class PostChecker implements ContentCheckerInterface
+{
+    public function supports(string $kind): bool { return $kind === 'blog.post'; }
+
+    public function check(string $kind, array $ids): array
+    {
+        $checks = [];
+        foreach ($this->posts->findByIds($ids) as $post) {
+            $checks[(string) $post->id] = MarkdownChecks::of($post->body, minWords: 300);
+        }
+
+        return $checks;
+    }
+}
+```
+
+`ddd-symfony-bundle` registers the checkers (autoconfigured) and the query;
+`ddd-sylius-bundle` shows the checks in the back office.
+
 ### Criteria System
 
 The Criteria system provides a standardized way to build and normalize query criteria for filtering data. It consists of two main components:
