@@ -1,3 +1,13 @@
+## [1.9.0] - 2026-12-04
+
+### 🚀 Features
+
+- Explicit content checks
+
+### 📚 Documentation
+
+- Update CHANGELOG.md for 1.8.0
+- Content checks
 ## [1.8.0] - 2026-12-03
 
 ### 🚀 Features
